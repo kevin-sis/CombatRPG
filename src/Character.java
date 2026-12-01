@@ -78,15 +78,14 @@ public class Character {
 
     /*
     function toHeal;
-    we check health
-    and heal +20hp
+    heals a specific amount without exceeding max health.
      */
-    public void heal() {
+    public void heal(int amount) {
         if (this.getHealth() > 0) {
-            this.setHealth(Math.min(100, this.getHealth() + 20));
+            this.setHealth(Math.min(100, this.getHealth() + amount));
         }
     }
-    /*
+        /*
     All functions with benefits
     are governed by the rules of the game; they are modifiable
     in accordance with those rules.

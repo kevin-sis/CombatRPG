@@ -8,15 +8,14 @@ public class Combat {
     public Combat(String fight) {
     }
 
-    public void normalCombat(Character character, Enemy enemy, Scanner sc) throws InterruptedException {
+    public void normalCombat(Character character, Enemy enemy, Scanner sc, int level) throws InterruptedException {
         while (character.getHealth() > 0 && enemy.getHealth() > 0) {
-
             int option = 0;
 
             System.out.println("""
                     ---Your turn---
                      1. Attack
-                     2. To heal (+20hp)
+                     2. To heal
                      3. Flee
                      Take option:""");
             try {
@@ -35,52 +34,45 @@ public class Combat {
 
             time(2);
 
-            /*
-            first condition;
-            normal flow of the fight
-             */
             if (option == 1) {
-
-                enemy.takeDamage(numberRandom());
+                // Player attacks
+                enemy.takeDamage(numberRandomForPlayer(level));
                 System.out.println(character.getName() + " Attacked");
                 enemy.showInfo();
                 if (live(enemy)) break;
 
                 time(2);
 
-                enemy.enemyTurn(character);
-                if (live(character)) break;
+                // Enemy attacks based on level
+                if (level == 1) enemy.scarKingAI(character);
+                else if (level == 2) enemy.wolfisAI(character);
+                else if (level == 3) enemy.zarathosAI(character);
 
+                if (live(character)) break;
                 time(2);
 
-                /*
-                second condition;
-                main character heals
-                turns continue
-                 */
             } else if (option == 2) {
+                // Player heals based on level
+                if (level == 1) character.heal(20);
+                else if (level == 2) character.heal(50);
+                else if (level == 3) character.heal(70);
 
-                character.heal();
-                System.out.println("You healed +20hp");
+                System.out.println("You healed!");
                 character.showInfo();
-
                 time(2);
 
-                enemy.enemyTurn(character);
+                // Enemy attacks based on level
+                if (level == 1) enemy.scarKingAI(character);
+                else if (level == 2) enemy.wolfisAI(character);
+                else if (level == 3) enemy.zarathosAI(character);
+
                 if (live(character)) break;
-
                 time(2);
 
-                /*
-                Third condition;
-                flee from the fight
-                 */
             } else if (option == 3) {
-
                 System.out.println("You fled like a coward.");
                 time(2);
                 break;
-
             }
         }
     }
@@ -88,11 +80,20 @@ public class Combat {
     /*
     function numberRandom;
     Generates x number
-    using (Random)
+    using (Random), level dependency
      */
-    public static int numberRandom() {
-        Random random = new Random();
-        return random.nextInt(20,71);
+    public static int numberRandomForPlayer(int level) {
+        if (level == 1) {
+            Random random = new Random();
+            return random.nextInt(20,71);
+        } else if (level == 2) {
+            Random random = new Random();
+            return random.nextInt(70,121);
+        } else if (level == 3) {
+            Random random = new Random();
+            return random.nextInt(120,191);
+        }
+        return 0;
     }
 
     /*
