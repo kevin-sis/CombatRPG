@@ -4,6 +4,8 @@ import model.Character;
 import model.Enemy;
 import view.GameView;
 
+import java.lang.reflect.Array;
+
 public class Campaign {
     private GameView view;
     private Combat combat;
@@ -13,6 +15,8 @@ public class Campaign {
         this.combat = combat;
     }
 
+    boolean[] levelUnlock = {true, false, false};
+
     public void start(Character character) throws InterruptedException {
         int optionLevel = 0;
 
@@ -20,8 +24,17 @@ public class Campaign {
             optionLevel = view.askLevelOption();
 
             if (optionLevel >= 1 && optionLevel <= 3) {
-                Enemy enemy = getEnemyForLevel(optionLevel);
-                combat.normalCombat(character, enemy, optionLevel);
+                if (levelUnlock[optionLevel - 1]) {
+                    Enemy enemy = getEnemyForLevel(optionLevel);
+                    combat.normalCombat(character, enemy, optionLevel);
+
+                    if (character.getHealth() > 0 && optionLevel < 3) {
+                        levelUnlock[optionLevel] = true;
+                        view.showMessage("Unlock the next level " + (optionLevel + 1) + "!");
+                    }
+                } else {
+                    view.showMessage("Level is locked, I need unlocked after levels");
+                }
             }
         }
         view.showMessage("Game finished!");

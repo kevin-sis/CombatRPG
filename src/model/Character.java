@@ -48,7 +48,6 @@ public class Character {
         this.name = newName;
     }
 
-
     public void showInfo() {
         System.out.println(name + "\nHealth: " + health + "\nDefense: " + defense);
     }

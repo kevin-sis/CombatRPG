@@ -52,9 +52,9 @@ public class Enemy extends Character {
         Random random = new Random();
 
         // if the player's health is under 30hp, we deal a massive hit with 45% chance.
-        if (player.getHealth() < 30 && random.nextInt(100) < 45) {
+        if (player.getHealth() < 30 && random.nextInt(100) < 30) {
             System.out.println("Wolfis aggressive");
-            int damageTree = numberRandomForEnemy(2) + 40;
+            int damageTree = numberRandomForEnemy(2) + 30;
             player.takeDamage(damageTree);
             player.showInfo();
             return;
