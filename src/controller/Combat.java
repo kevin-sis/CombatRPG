@@ -14,7 +14,7 @@ public class Combat {
         this.view = view;
     }
 
-    public void normalCombat(Character character, Enemy enemy, int level) throws InterruptedException {
+    public boolean normalCombat(Character character, Enemy enemy, int level) throws InterruptedException {
         while (character.getHealth() > 0 && enemy.getHealth() > 0) {
             int option = view.askCombatOption();
             time(2);
@@ -47,6 +47,11 @@ public class Combat {
                 time(2);
                 break;
             }
+        }
+        if (enemy.getHealth() <= 0) {
+            return true;
+        } else {
+            return false;
         }
     }
 

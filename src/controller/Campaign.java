@@ -26,9 +26,9 @@ public class Campaign {
             if (optionLevel >= 1 && optionLevel <= 3) {
                 if (levelUnlock[optionLevel - 1]) {
                     Enemy enemy = getEnemyForLevel(optionLevel);
-                    combat.normalCombat(character, enemy, optionLevel);
+                    boolean a = combat.normalCombat(character,enemy,optionLevel);
 
-                    if (character.getHealth() > 0 && optionLevel < 3) {
+                    if (optionLevel < 3 && a) {
                         levelUnlock[optionLevel] = true;
                         view.showMessage("Unlock the next level " + (optionLevel + 1) + "!");
                     }
