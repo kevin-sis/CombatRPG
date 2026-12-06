@@ -2,6 +2,7 @@ package controller;
 
 import model.Character;
 import model.Enemy;
+import util.SaveGame;
 import view.GameView;
 
 import java.util.Random;
@@ -48,6 +49,8 @@ public class Combat {
                 break;
             }
         }
+        SaveGame.saveProgress(level, character.getHealth());
+
         if (enemy.getHealth() <= 0) {
             return true;
         } else {

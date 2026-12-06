@@ -2,6 +2,7 @@ package controller;
 
 import model.Character;
 import model.Enemy;
+import util.SaveGame;
 import view.GameView;
 
 import java.lang.reflect.Array;
@@ -24,6 +25,7 @@ public class Campaign {
             optionLevel = view.askLevelOption();
 
             if (optionLevel >= 1 && optionLevel <= 3) {
+                SaveGame.saveProgress(optionLevel, character.getHealth());
                 if (levelUnlock[optionLevel - 1]) {
                     Enemy enemy = getEnemyForLevel(optionLevel);
                     boolean a = combat.normalCombat(character,enemy,optionLevel);
