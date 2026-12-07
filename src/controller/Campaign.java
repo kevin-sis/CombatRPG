@@ -16,6 +16,10 @@ public class Campaign {
         this.combat = combat;
     }
 
+    /*
+    Array to track
+    which levels are unlocked.
+     */
     boolean[] levelUnlock = {true, false, false};
 
     public void start(Character character) throws InterruptedException {
@@ -26,11 +30,17 @@ public class Campaign {
 
             if (optionLevel >= 1 && optionLevel <= 3) {
                 SaveGame.saveProgress(optionLevel, character.getHealth());
+                /*
+                Subtract 1 to match the 0-based array index.
+                 */
                 if (levelUnlock[optionLevel - 1]) {
                     Enemy enemy = getEnemyForLevel(optionLevel);
                     boolean a = combat.normalCombat(character,enemy,optionLevel);
 
                     if (optionLevel < 3 && a) {
+                        /*
+                        Unlock the next level if the player won the combat.
+                         */
                         levelUnlock[optionLevel] = true;
                         view.showMessage("Unlock the next level " + (optionLevel + 1) + "!");
                     }
@@ -44,11 +54,11 @@ public class Campaign {
 
     public Enemy getEnemyForLevel(int level) {
         if (level == 1) {
-            return new Enemy("Scar King", 100, 70, 20, 1);
+            return new Enemy("Scar King", 100, 70, 20, 1,100);
         } else if (level == 2) {
-            return new Enemy("Wolfis", 200, 150, 40, 2);
+            return new Enemy("Wolfis", 200, 150, 40, 2,200);
         } else if (level == 3) {
-            return new Enemy("Zarathos", 500, 300, 70, 3);
+            return new Enemy("Zarathos", 500, 300, 70, 3,500);
         }
         return null;
     }

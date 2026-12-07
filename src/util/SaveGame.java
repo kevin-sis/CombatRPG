@@ -25,7 +25,7 @@ public class SaveGame {
     }
 
     public static int[] loadProgress() {
-        int[] progress = {1,100};
+        int[] progress = {1,200};
 
         try (Scanner fileScanner = new Scanner(new File(FILE_NAME))) {
             String levelLine = fileScanner.nextLine();

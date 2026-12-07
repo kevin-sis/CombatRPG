@@ -3,7 +3,7 @@ package view;
 import java.util.Scanner;
 
 public class GameView {
-    private Scanner sc = new Scanner(System.in);
+    private final Scanner sc = new Scanner(System.in);
 
     public int askCombatOption() {
         System.out.println("""

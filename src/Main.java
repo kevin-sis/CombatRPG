@@ -10,14 +10,12 @@ public class Main {
         Combat combat = new Combat(view);
         Campaign campaign = new Campaign(view, combat);
 
-        Character character = new Character("Kevin", 200, 120, 60);
-        campaign.start(character);
 
+        // Load saved data or start a new game if no save file exists.
         int[] savedData = SaveGame.loadProgress();
         int savedHealth = savedData[1];
 
-
-        Character character1 = new Character("Kevin", savedHealth, 120, 60);
-        campaign.start(character1);
+        Character character = new Character("Kevin", savedHealth, 120, 60,200);
+        campaign.start(character);
     }
 }

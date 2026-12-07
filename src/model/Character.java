@@ -5,13 +5,16 @@ public class Character {
     private int health;
     private int attack;
     private int defense;
+    private final int maxHealth;
 
-    public Character(String name, int health, int attack, int defense) {
+    public Character(String name, int health, int attack, int defense, int maxHealth) {
         this.name = name;
         this.health = health;
         this.attack = attack;
         this.defense = defense;
+        this.maxHealth = maxHealth;
     }
+
     public String getName() {
         return name;
     }
@@ -24,11 +27,12 @@ public class Character {
     public int getDefense() {
         return defense;
     }
+    public int getMaxHealth() {
+        return maxHealth;
+    }
 
     public void setHealth(int newHealth) {
-        if (newHealth >= 0) {
-            this.health = newHealth;
-        }
+        this.health = Math.clamp(newHealth, 0, maxHealth);
     }
     public void setAttack(int newStroke) {
         if (newStroke > 0) {
@@ -48,42 +52,37 @@ public class Character {
         this.name = newName;
     }
 
+    /*
+    info player function
+     */
     public void showInfo() {
         System.out.println(name + "\nHealth: " + health + "\nDefense: " + defense);
     }
 
-
     public void takeDamage(int damOne) {
         /*
-        if one;
-        0 damage; does not execute
+        if the parameter is 0
+        the function does not execute
          */
         if (damOne <= 0) return;
         /*
-        if tw;
-        we capture the excess damage
-        between damage and defense,
-        we subtract the current health
+        If the parameter is greater
+        than the defense, we capture the excess
+        and subtract it from the life.
          */
         if (damOne > defense) {
             int excessDamage = damOne - defense;
-            this.health -= excessDamage;
-            /*
-            if three;
-             */
-            if (this.health < 0) {
-                this.health = 0;
-            }
+            setHealth(getHealth() - excessDamage);
         }
     }
 
     /*
-    function toHeal;
-    heals a specific amount without exceeding max health.
+    If health is greater than 0 and the healing parameter is also greater than 0,
+    we add the parameter to the current health value.
      */
     public void heal(int amount) {
-        if (this.getHealth() > 0) {
-            this.setHealth(Math.min(100, this.getHealth() + amount));
+        if (health > 0 && amount > 0) {
+            setHealth(health + amount);
         }
     }
         /*

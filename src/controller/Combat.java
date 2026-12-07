@@ -9,7 +9,7 @@ import java.util.Random;
 import java.util.concurrent.TimeUnit;
 
 public class Combat {
-    private GameView view;
+    private final GameView view;
 
     public Combat(GameView view) {
         this.view = view;
@@ -17,7 +17,9 @@ public class Combat {
 
     public boolean normalCombat(Character character, Enemy enemy, int level) throws InterruptedException {
         while (character.getHealth() > 0 && enemy.getHealth() > 0) {
+
             int option = view.askCombatOption();
+
             time(2);
 
             if (option == 1) {
@@ -27,8 +29,10 @@ public class Combat {
                 if (isDead(enemy)) break;
 
                 time(2);
+
                 enemyTurn(character, enemy, level);
                 if (isDead(character)) break;
+
                 time(2);
 
             } else if (option == 2) {
@@ -37,25 +41,26 @@ public class Combat {
 
                 view.showMessage("You healed!");
                 character.showInfo();
+
                 time(2);
 
                 enemyTurn(character, enemy, level);
                 if (isDead(character)) break;
+
                 time(2);
 
             } else if (option == 3) {
                 view.showMessage("You fled like a coward.");
+
                 time(2);
+
                 break;
             }
         }
+
         SaveGame.saveProgress(level, character.getHealth());
 
-        if (enemy.getHealth() <= 0) {
-            return true;
-        } else {
-            return false;
-        }
+        return isDead(enemy);
     }
 
     private void enemyTurn(Character character, Enemy enemy, int level) {
